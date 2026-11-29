@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
-import { OpenSheet, Sheet } from "./links-client";
 import { MATERIAIS } from "../material/materials";
-import { LexMark } from "./lex-mark";
-import "./links.css";
-import "./sheets.css";
 
 export const metadata: Metadata = {
   title: "Nathalia Fava",
@@ -134,14 +130,14 @@ export default function LinksPage() {
             </h2>
             <ul className="mt-4 border-t border-[#efe9e1]/15">
               <li className="border-b border-[#efe9e1]/15">
-                <OpenSheet target="d-sos" className={ROW}>
+                <a className={ROW} href={CONSULTORIA_SOS} target="_blank" rel="noopener">
                   <Row name="Consultoria S.O.S" what="3 meses comigo como sua sócia de gestão para estruturar seu escritório, organizar processos, desenvolver sua equipe e implementar inteligência artificial integrada à sua operação." />
-                </OpenSheet>
+                </a>
               </li>
               <li className="border-b border-[#efe9e1]/15">
-                <OpenSheet target="d-lex" className={ROW}>
+                <a className={ROW} href="https://lexhubtech.com/" target="_blank" rel="noopener">
                   <Row name="LexHub" what="Cálculos jurídicos e jurisprudência no seu fluxo de trabalho." />
-                </OpenSheet>
+                </a>
               </li>
             </ul>
           </section>
@@ -179,66 +175,6 @@ export default function LinksPage() {
         SÓC.IA
       </p>
 
-      <div className="lp">
-        <Sheet id="d-sos" label="Consultoria S.O.S">
-        <div
-          className="cover"
-          style={
-            {
-              "--cover": "url('/links/capa-sos-pbq.jpg')",
-              backgroundPosition: "center top",
-              aspectRatio: "1 / 1",
-            } as React.CSSProperties
-          }
-        >
-          <span className="kind">Sua outra sócia</span>
-          <h3>
-            Organize o escritório <i>com acompanhamento</i>
-          </h3>
-        </div>
-        <div className="sheet-body">
-          <p>3 meses comigo como sua sócia de gestão para estruturar seu escritório, organizar processos, desenvolver sua equipe e implementar inteligência artificial integrada à sua operação.</p>
-          <p>
-            <b>O que fica estruturado</b>
-          </p>
-          <ul>
-            <li>Processos do escritório</li>
-            <li>Responsabilidades de cada pessoa da equipe</li>
-            <li>Rotinas de gestão</li>
-          </ul>
-          <a className="btn btn-solid" href={CONSULTORIA_SOS} target="_blank" rel="noopener">
-            Candidatar meu escritório
-          </a>
-        </div>
-        </Sheet>
-
-        <Sheet id="d-lex" label="LexHub">
-        <div className="cover brand">
-          <div className="emblem lex">
-            <LexMark />
-            <span>lexhub</span>
-          </div>
-          <span className="kind">IA para a advocacia</span>
-          <h3>
-            Cálculos e <i>jurisprudência</i>
-          </h3>
-        </div>
-        <div className="sheet-body">
-          <p>
-            Conheça o plugin de cálculos jurídicos e pesquise jurisprudência para fundamentar suas
-            peças.
-          </p>
-          <ul>
-            <li>Cálculos jurídicos dentro da conversa</li>
-            <li>Jurisprudência real, com o link do tribunal</li>
-            <li>Apoio na construção de peças a partir do material do caso</li>
-          </ul>
-          <a className="btn btn-solid" href="https://lexhubtech.com/" target="_blank" rel="noopener">
-            Acessar a LexHub
-          </a>
-        </div>
-        </Sheet>
-      </div>
     </div>
   );
 }
