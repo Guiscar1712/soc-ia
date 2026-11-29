@@ -20,7 +20,7 @@ export default function Home() {
         <StoryIntro />
         <Explain />
         <InTheBox />
-        <FounderPhoto />
+        <FounderPhoto showGraph />
         <Offer />
         <Faq />
         <FinalCall />

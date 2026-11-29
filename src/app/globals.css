@@ -63,6 +63,14 @@ body {
   font-weight: 500;
 }
 
+/* Itálico de destaque do manual da marca (Instrument Serif). */
+.font-accent {
+  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
 /* Mono só aparece em rótulos pequenos com tracking: 300 some no fundo escuro. */
 .font-mono {
   font-weight: 400;

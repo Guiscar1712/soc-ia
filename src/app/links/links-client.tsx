@@ -1,7 +1,5 @@
 "use client";
 
-export { DotsCloud as DotsBackground } from "@/components/dots/dots-cloud";
-
 export function OpenSheet({
   target,
   className = "more",

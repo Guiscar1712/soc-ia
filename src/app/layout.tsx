@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Outfit, Inter, JetBrains_Mono } from "next/font/google";
+import { Outfit, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { PassUtmToCheckout } from "@/components/pass-utm-to-checkout";
 import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["400", "500", "600", "700"],
+});
+
+// Destaque do manual da marca: só no trecho que carrega o gancho, uma vez por peça.
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
 });
 
 const inter = Inter({
@@ -66,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${outfit.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${outfit.variable} ${inter.variable} ${instrument.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <Script id="meta-pixel" strategy="beforeInteractive">

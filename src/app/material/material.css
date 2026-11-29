@@ -1,0 +1,73 @@
+/* /material — mesmo sistema visual da LP da Implementação SÓC.IA: títulos grandes em caixa alta,
+   fotos do ensaio, marca gigante na base e o fio bronze ligando as seções. Escopado em .mat. */
+.mat {
+  --ink: #0c0a08;
+  --cream: #efe9e1;
+  --paper: #f6f2ec;
+  --bronze: #c7844a;
+  --bronze-deep: #9a6236;
+  --ouro: #e2c9a0;
+  --warm-gray: #5f5348;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: clip;
+}
+.mat .accent { color: var(--bronze-deep); }
+.mat .dark { background: var(--ink); color: var(--cream); }
+.mat .dark .accent { color: var(--bronze); }
+.mat .hook {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--bronze-deep);
+}
+.mat .dark .hook { color: var(--ouro); }
+
+/* grão de filme sobre tudo, como no manual da marca */
+.mat::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* recorte em arco das fotos de retrato */
+.mat .arch { border-radius: 999px 999px 1.25rem 1.25rem; overflow: hidden; }
+
+/* fio bronze que desce do topo de cada seção */
+.mat .thread { position: relative; }
+.mat .thread::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: clamp(56px, 9vw, 110px);
+  background: linear-gradient(var(--bronze), transparent);
+  transform-origin: top;
+  z-index: 1;
+}
+
+@keyframes mat-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mat-thread { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes mat-pill { from { clip-path: inset(0 100% 0 0 round 999px); } to { clip-path: inset(0 0 0 0 round 999px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mat .rise { animation: mat-rise 900ms var(--ease-out) both; }
+  @supports (animation-timeline: view()) {
+    .mat .reveal { animation: mat-rise linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+    .mat .thread::before { animation: mat-thread linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .mat .pill-in { animation: mat-pill linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mat .photo-hover img { transition: transform 600ms var(--ease-out); }
+  .mat .photo-hover:hover img { transform: scale(1.03); }
+}

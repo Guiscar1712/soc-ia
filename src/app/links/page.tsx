@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Jost, Nunito_Sans } from "next/font/google";
-import { DotsBackground, OpenSheet, Sheet } from "./links-client";
+import { BrandMark } from "@/components/brand-mark";
+import { OpenSheet, Sheet } from "./links-client";
 import { LexMark } from "./lex-mark";
 import "./links.css";
-
-const jost = Jost({ variable: "--font-jost", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
-const nunito = Nunito_Sans({ variable: "--font-nunito", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+import "./sheets.css";
 
 export const metadata: Metadata = {
   title: "Nathalia Fava",
   description:
-    "Seu escritório pode trabalhar de outro jeito. Gestão e IA para organizar a rotina e simplificar o trabalho.",
-  openGraph: { title: "Nathalia Fava", images: ["/links/avatar.jpg"], locale: "pt_BR" },
+    "Gestão e IA para quem advoga. Escritório bom não pode depender de uma pessoa lembrar de tudo.",
+  openGraph: { title: "Nathalia Fava", images: ["/links/nathalia-maos.jpg"], locale: "pt_BR" },
 };
 
 const WHATSAPP = "https://wa.me/5541988797899?text=";
@@ -27,119 +25,166 @@ const withBioUtm = (url: string, content: string) =>
 const IMPLEMENTACAO = withBioUtm("https://consultoria.metodosocia.com.br", "implementacao");
 const CONSULTORIA_SOS = withBioUtm("https://consultoria.metodosocia.com.br", "consultoria-sos");
 
+const ROW =
+  "group relative flex w-full cursor-pointer items-center justify-between gap-5 overflow-hidden py-6 text-left md:py-7";
+const LABEL = "font-mono text-[11px] uppercase tracking-[0.26em] text-[#e0aa78]";
+
+/** Conteúdo de uma linha: nome grande, o que é, e a seta. A faixa bronze sobe no hover. */
+function Row({ name, what }: { name: string; what: string }) {
+  return (
+    <>
+      <span
+        className="absolute inset-0 origin-bottom scale-y-0 bg-bronze transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-y-100"
+        aria-hidden="true"
+      />
+      <span className="relative transition-[transform,color] duration-300 group-hover:translate-x-4 group-hover:text-ink">
+        <span className="block font-display text-[clamp(1.45rem,6.4vw,2.1rem)] font-semibold uppercase leading-[1] tracking-[-0.025em]">
+          {name}
+        </span>
+        <span className="mt-2 block max-w-md text-[15px] leading-snug text-[#efe9e1]/60 transition-colors duration-300 group-hover:text-ink/75 md:text-base">
+          {what}
+        </span>
+      </span>
+      <span className="relative mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#efe9e1]/25 transition-colors duration-300 group-hover:border-ink group-hover:text-ink">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+          <path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" strokeWidth="2.2" />
+        </svg>
+      </span>
+    </>
+  );
+}
+
 export default function LinksPage() {
   return (
-    <div className={`lp ${jost.variable} ${nunito.variable}`}>
-      <DotsBackground />
-      <main className="wrap">
-        <header className="hero">
-          <div className="avatar">
-            <Image src="/links/avatar.jpg" alt="Foto de Nathalia Fava" width={106} height={106} priority />
+    <div className="links overflow-x-clip bg-ink text-[#efe9e1]">
+      <main className="mx-auto max-w-7xl md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        {/* Quem é: a foto do ensaio com o nome assentado na base. No desktop fica parada ao lado dos links. */}
+        <header className="relative h-[74svh] min-h-[460px] md:sticky md:top-0 md:h-svh">
+          <Image
+            src="/links/nathalia-maos.jpg"
+            alt="Nathalia Fava de blazer branco, com as mãos juntas, olhando para a câmera"
+            fill
+            priority
+            sizes="(min-width: 768px) 45vw, 100vw"
+            className="object-cover object-[50%_22%]"
+          />
+          <div
+            className="absolute inset-0 bg-[linear-gradient(0deg,#0c0a08_10%,rgb(12_10_8/0.72)_30%,transparent_58%),linear-gradient(180deg,rgb(12_10_8/0.55),transparent_18%)] md:bg-[linear-gradient(0deg,#0c0a08_5%,rgb(12_10_8/0.6)_26%,transparent_52%),linear-gradient(180deg,rgb(12_10_8/0.6),transparent_20%),linear-gradient(90deg,#0c0a08,transparent_22%),linear-gradient(270deg,#0c0a08,transparent_30%)]"
+            aria-hidden="true"
+          />
+          <div className="absolute left-5 top-5 flex items-center gap-2.5 md:left-10 md:top-7">
+            <BrandMark className="h-auto w-8" title="" />
+            <span className="font-display text-[22px] font-bold tracking-[0.02em]">
+              <span className="text-bronze">SÓC</span>.IA
+            </span>
           </div>
-          <h1>
-            Nathalia <span>Fava</span>
-          </h1>
-          <a className="handle" href="https://www.instagram.com/nathaliafava/" target="_blank" rel="noopener">
-            @nathaliafava
-          </a>
-          <p className="bio">
-            <b>Seu escritório pode trabalhar de outro jeito.</b> Gestão e IA para organizar a rotina e
-            simplificar o trabalho.
-          </p>
-        </header>
-
-        <section>
-          <div className="label">Destaque</div>
-          <a className="feature" href={IMPLEMENTACAO} target="_blank" rel="noopener">
-            <div className="cover" role="img" aria-label="Nathalia Fava, Implementação SÓC.IA">
-              <Image className="lockup" src="/links/lockup-socia.png" alt="SÓC.IA" width={100} height={34} />
-              <span className="kind">Implementação</span>
-              <h2>
-                Você conhece a rotina. <span>Eu configuro a IA.</span>
-              </h2>
-            </div>
-            <div className="feature-body">
-              <p>
-                Identifico o que pode ser automatizado e configuro as ferramentas para o seu escritório.
-              </p>
-              <span className="btn btn-solid">Quero IA no meu escritório</span>
-            </div>
-          </a>
-        </section>
-
-        <section>
-          <div className="label">Como posso te ajudar</div>
-          <div className="offers">
-            <OpenSheet target="d-sos" className="offer">
-              <div className="mark txt" aria-hidden="true">
-                S.O.S
-              </div>
-              <div>
-                <h3>Consultoria S.O.S</h3>
-                <p>Organize o escritório com acompanhamento.</p>
-                <span className="more">Conhecer a consultoria →</span>
-              </div>
-            </OpenSheet>
-            <OpenSheet target="d-lex" className="offer">
-              <div className="mark" aria-hidden="true">
-                <LexMark />
-              </div>
-              <div>
-                <h3>LexHub</h3>
-                <p>Cálculos jurídicos e jurisprudência no seu fluxo de trabalho.</p>
-                <span className="more">Conhecer a LexHub →</span>
-              </div>
-            </OpenSheet>
-            <OpenSheet target="d-caixa" className="offer">
-              <div className="mark" aria-hidden="true">
-                <Image src="/links/caixa-preta-mark.png" alt="" width={38} height={34} />
-              </div>
-              <div>
-                <h3>Caixa Preta SÓC.IA</h3>
-                <p>Comece pela tarefa que mais se repete. R$ 97 · pagamento único.</p>
-                <span className="more">Ver o que vem na Caixa →</span>
-              </div>
-            </OpenSheet>
-          </div>
-        </section>
-
-        <section>
-          <div className="label">Contatos</div>
-          <div className="contacts">
+          <div className="absolute inset-x-5 bottom-6 md:inset-x-10 md:bottom-10">
+            <h1 className="font-display text-[clamp(2.6rem,11vw,4.4rem)] font-semibold uppercase leading-[0.9] tracking-[-0.035em]">
+              Nathalia <span className="text-bronze">Fava</span>
+            </h1>
+            <p className="mt-4 font-mono text-[12px] uppercase leading-relaxed tracking-[0.2em] text-[#efe9e1]/75">
+              Gestão e IA para quem advoga
+            </p>
             <a
-              className="contact"
-              href={wa("Oi, Nathalia! Vim pelo Instagram e quero falar sobre parceria ou palestra.")}
+              className="mt-4 inline-flex min-h-11 items-center font-display text-[15px] font-semibold text-[#efe9e1]/85 underline decoration-[#efe9e1]/30 underline-offset-8 transition-colors hover:text-[#efe9e1] hover:decoration-bronze"
+              href="https://www.instagram.com/nathaliafava/"
               target="_blank"
               rel="noopener"
             >
-              <span>
-                <b>Parcerias e palestras</b>
-                <small>Vamos levar essa conversa para o seu público.</small>
-                <span className="go">Falar sobre parceria ou palestra →</span>
-              </span>
-            </a>
-            <a className="contact" href="https://www.favaevitorino.com.br/" target="_blank" rel="noopener">
-              <span>
-                <b>Fava e Vitorino Advocacia</b>
-                <small>Conheça nosso escritório e áreas de atuação.</small>
-                <span className="go">Conhecer o escritório →</span>
-              </span>
+              @nathaliafava
             </a>
           </div>
-        </section>
+        </header>
 
-        <footer>
-          <b>Nathalia Fava</b>
-          <span>Gestão, estratégia e IA na advocacia</span>
-        </footer>
+        <div className="px-5 pb-6 pt-12 md:px-10 md:pb-16 md:pt-28">
+          <p className="max-w-xl font-display text-[clamp(1.9rem,7.6vw,3rem)] font-semibold uppercase leading-[0.95] tracking-[-0.035em] text-balance">
+            Escritório bom não pode depender de uma pessoa <span className="text-bronze">lembrar de tudo.</span>
+          </p>
+
+          <section className="mt-12 md:mt-16" aria-labelledby="comece">
+            <h2 id="comece" className={LABEL}>
+              Comece por aqui
+            </h2>
+            <ul className="mt-4 border-t border-[#efe9e1]/15">
+              <li className="border-b border-[#efe9e1]/15">
+                <Link className={ROW} href="/material">
+                  <Row name="Material gratuito" what="7 skills para o Claude, prontas para baixar e usar hoje." />
+                </Link>
+              </li>
+              <li className="border-b border-[#efe9e1]/15">
+                <a className={ROW} href={IMPLEMENTACAO} target="_blank" rel="noopener">
+                  <Row name="Implementação SÓC.IA" what="Eu monto a IA no seu escritório, junto com você, em 15 dias." />
+                </a>
+              </li>
+              <li className="border-b border-[#efe9e1]/15">
+                <OpenSheet target="d-caixa" className={ROW}>
+                  <Row
+                    name="Caixa Preta SÓC.IA"
+                    what="Skills, prompts e guias prontos para você instalar sozinha. R$ 97, pagamento único."
+                  />
+                </OpenSheet>
+              </li>
+            </ul>
+          </section>
+
+          <section className="mt-12 md:mt-16" aria-labelledby="tambem">
+            <h2 id="tambem" className={LABEL}>
+              Também comigo
+            </h2>
+            <ul className="mt-4 border-t border-[#efe9e1]/15">
+              <li className="border-b border-[#efe9e1]/15">
+                <OpenSheet target="d-sos" className={ROW}>
+                  <Row name="Consultoria S.O.S" what="3 meses comigo para organizar processos, responsabilidades e gestão." />
+                </OpenSheet>
+              </li>
+              <li className="border-b border-[#efe9e1]/15">
+                <OpenSheet target="d-lex" className={ROW}>
+                  <Row name="LexHub" what="Cálculos jurídicos e jurisprudência no seu fluxo de trabalho." />
+                </OpenSheet>
+              </li>
+            </ul>
+          </section>
+
+          <section className="mt-12 md:mt-16" aria-labelledby="contatos">
+            <h2 id="contatos" className={LABEL}>
+              Contatos
+            </h2>
+            <ul className="mt-4 border-t border-[#efe9e1]/15">
+              <li className="border-b border-[#efe9e1]/15">
+                <a
+                  className={ROW}
+                  href={wa("Oi, Nathalia! Vim pelo Instagram e quero falar sobre parceria ou palestra.")}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <Row name="Parcerias e palestras" what="Vamos levar essa conversa para o seu público." />
+                </a>
+              </li>
+              <li className="border-b border-[#efe9e1]/15">
+                <a className={ROW} href="https://www.favaevitorino.com.br/" target="_blank" rel="noopener">
+                  <Row name="Fava e Vitorino Advocacia" what="Conheça nosso escritório e áreas de atuação." />
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
       </main>
 
-      <Sheet id="d-sos" label="Consultoria S.O.S">
+      {/* A marca inteira, de ponta a ponta, cortada na base. */}
+      <p
+        className="pointer-events-none relative z-10 mt-10 -mb-[0.2em] select-none whitespace-nowrap bg-ink text-center font-display text-[33vw] font-bold leading-[0.8] tracking-[-0.05em] text-bronze/90 md:mt-0"
+        aria-hidden="true"
+      >
+        SÓC.IA
+      </p>
+
+      <div className="lp">
+        <Sheet id="d-sos" label="Consultoria S.O.S">
         <div
           className="cover"
           style={
             {
-              "--cover": "url('/links/capa-sos.jpg')",
+              "--cover": "url('/links/capa-sos-pbq.jpg')",
               backgroundPosition: "center top",
               aspectRatio: "1 / 1",
             } as React.CSSProperties
@@ -147,7 +192,7 @@ export default function LinksPage() {
         >
           <span className="kind">Sua outra sócia</span>
           <h3>
-            Organize o escritório <span>com acompanhamento</span>
+            Organize o escritório <i>com acompanhamento</i>
           </h3>
         </div>
         <div className="sheet-body">
@@ -164,9 +209,9 @@ export default function LinksPage() {
             Candidatar meu escritório
           </a>
         </div>
-      </Sheet>
+        </Sheet>
 
-      <Sheet id="d-lex" label="LexHub">
+        <Sheet id="d-lex" label="LexHub">
         <div className="cover brand">
           <div className="emblem lex">
             <LexMark />
@@ -174,7 +219,7 @@ export default function LinksPage() {
           </div>
           <span className="kind">IA para a advocacia</span>
           <h3>
-            Cálculos e <span>jurisprudência</span>
+            Cálculos e <i>jurisprudência</i>
           </h3>
         </div>
         <div className="sheet-body">
@@ -191,9 +236,9 @@ export default function LinksPage() {
             Acessar a LexHub
           </a>
         </div>
-      </Sheet>
+        </Sheet>
 
-      <Sheet id="d-caixa" label="Caixa Preta SÓC.IA">
+        <Sheet id="d-caixa" label="Caixa Preta SÓC.IA">
         <div className="cover brand">
           <Image
             className="emblem cp"
@@ -202,9 +247,9 @@ export default function LinksPage() {
             width={262}
             height={87}
           />
-          <span className="kind">Instale sozinha</span>
+          <span className="kind">Você implementa</span>
           <h3>
-            Comece pelo <span>que se repete</span>
+            Comece pelo <i>que se repete</i>
           </h3>
         </div>
         <div className="sheet-body">
@@ -220,7 +265,8 @@ export default function LinksPage() {
             Conhecer a Caixa Preta
           </Link>
         </div>
-      </Sheet>
+        </Sheet>
+      </div>
     </div>
   );
 }
