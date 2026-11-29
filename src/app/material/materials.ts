@@ -94,7 +94,7 @@ export const MATERIAIS: Material[] = [
       ["Aprove o plano e a amostra", "Ela mostra quais componentes entram e por quê, e monta um trecho para você corrigir antes do documento inteiro."],
     ],
     requires: CLAUDE,
-    href: `${EDUZZ}KW8ZRA3B01`,
+    href: `${EDUZZ}E0DKY4K691`,
   },
   {
     id: "contrato-e-procuracao",
