@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BrandMark } from "@/components/brand-mark";
 import { MATERIAIS } from "../material/materials";
 
 export const metadata: Metadata = {
@@ -69,8 +68,7 @@ export default function LinksPage() {
             className="absolute inset-0 bg-[linear-gradient(0deg,#0c0a08_10%,rgb(12_10_8/0.72)_30%,transparent_58%),linear-gradient(180deg,rgb(12_10_8/0.55),transparent_18%)] md:bg-[linear-gradient(0deg,#0c0a08_5%,rgb(12_10_8/0.6)_26%,transparent_52%),linear-gradient(180deg,rgb(12_10_8/0.6),transparent_20%),linear-gradient(90deg,#0c0a08,transparent_22%),linear-gradient(270deg,#0c0a08,transparent_30%)]"
             aria-hidden="true"
           />
-          <div className="absolute left-5 top-5 flex items-center gap-2.5 md:left-10 md:top-7">
-            <BrandMark className="h-auto w-8" title="" />
+          <div className="absolute left-5 top-5 md:left-10 md:top-7">
             <span className="font-display text-[22px] font-bold tracking-[0.02em]">
               <span className="text-bronze">SÓC</span>.IA
             </span>
