@@ -162,7 +162,6 @@ export const MATERIAIS: Material[] = [
       ["Confira antes de usar", "A simulação é didática. Confira na calculadora oficial antes de orientar o cliente."],
     ],
     requires: "Requer Claude no computador. A assinatura do Claude não está incluída.",
-    // Mesmo checkout da Proposta de honorários, como enviado pelo Guilherme em 2026-11-28.
-    href: `${EDUZZ}39ZR3PB7WE`,
+    href: `${EDUZZ}Z0B1Y4BR9A`,
   },
 ];
