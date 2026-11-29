@@ -8,10 +8,10 @@ import { MATERIAIS } from "./materials";
 import "./material.css";
 
 export const metadata: Metadata = {
-  title: "Material gratuito | SÓC.IA",
+  title: "Materiais gratuitos | SÓC.IA",
   description:
     "Skills para o Claude que eu uso no meu escritório, de graça: Obsidian, proposta de honorários, checklist de documentos, visual law, timbrado e mais.",
-  openGraph: { title: "Material gratuito | SÓC.IA", images: ["/material/ensaio-rosto.jpg"], locale: "pt_BR" },
+  openGraph: { title: "Materiais gratuitos | SÓC.IA", images: ["/material/ensaio-rosto.jpg"], locale: "pt_BR" },
 };
 
 /** Mesmo destino e UTMs do botão da Implementação em /links. */

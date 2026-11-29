@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 import { OpenSheet, Sheet } from "./links-client";
+import { MATERIAIS } from "../material/materials";
 import { LexMark } from "./lex-mark";
 import "./links.css";
 import "./sheets.css";
@@ -108,7 +109,7 @@ export default function LinksPage() {
             <ul className="mt-4 border-t border-[#efe9e1]/15">
               <li className="border-b border-[#efe9e1]/15">
                 <Link className={ROW} href="/material">
-                  <Row name="Material gratuito" what="7 skills para o Claude, prontas para baixar e usar hoje." />
+                  <Row name="Materiais gratuitos" what={`${MATERIAIS.length} skills para o Claude, prontas para baixar e usar hoje.`} />
                 </Link>
               </li>
               <li className="border-b border-[#efe9e1]/15">
@@ -117,12 +118,12 @@ export default function LinksPage() {
                 </a>
               </li>
               <li className="border-b border-[#efe9e1]/15">
-                <OpenSheet target="d-caixa" className={ROW}>
+                <Link className={ROW} href="/">
                   <Row
                     name="Caixa Preta SÓC.IA"
                     what="Skills, prompts e guias prontos para você instalar sozinha. R$ 97, pagamento único."
                   />
-                </OpenSheet>
+                </Link>
               </li>
             </ul>
           </section>
@@ -235,35 +236,6 @@ export default function LinksPage() {
           <a className="btn btn-solid" href="https://lexhubtech.com/" target="_blank" rel="noopener">
             Acessar a LexHub
           </a>
-        </div>
-        </Sheet>
-
-        <Sheet id="d-caixa" label="Caixa Preta SÓC.IA">
-        <div className="cover brand">
-          <Image
-            className="emblem cp"
-            src="/links/caixa-preta-emblem.png"
-            alt="Caixa Preta SÓC.IA"
-            width={262}
-            height={87}
-          />
-          <span className="kind">Você implementa</span>
-          <h3>
-            Comece pelo <i>que se repete</i>
-          </h3>
-        </div>
-        <div className="sheet-body">
-          <p>Skills de IA, guias e processos de exemplo para aplicar no seu ritmo.</p>
-          <ul>
-            <li>7 skills com arquivo de instalação e guia de uso</li>
-            <li>Guia de início, Mapa do caso e Manual do Claude para o escritório</li>
-            <li>30 prompts e 5 POPs de exemplo para adaptar</li>
-            <li>R$ 97 · pagamento único</li>
-          </ul>
-          <p>Requer Claude ou ChatGPT. Assinatura da plataforma não incluída.</p>
-          <Link className="btn btn-solid" href="/">
-            Conhecer a Caixa Preta
-          </Link>
         </div>
         </Sheet>
       </div>
