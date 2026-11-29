@@ -249,7 +249,7 @@ export default function MaterialPage() {
                 <ul className="mt-12 border-t border-[#efe9e1]/15 md:mt-14">
                   {[
                     ["Caixa Preta SÓC.IA", "Mais skills, prompts e guias prontos para você instalar sozinha. R$ 97, pagamento único.", "/"],
-                    ["Implementação SÓC.IA", "Eu monto a IA no seu escritório, junto com você, em 15 dias.", IMPLEMENTACAO],
+                    ["Implementação SÓC.IA", "Em 30 dias, implemento inteligência artificial personalizada no seu escritório, transformando seus processos e padrões em uma operação mais eficiente e automatizada.", IMPLEMENTACAO],
                   ].map(([name, what, href]) => (
                     <li key={name} className="border-b border-[#efe9e1]/15">
                       <a

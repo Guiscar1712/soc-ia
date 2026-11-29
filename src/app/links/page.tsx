@@ -114,7 +114,7 @@ export default function LinksPage() {
               </li>
               <li className="border-b border-[#efe9e1]/15">
                 <a className={ROW} href={IMPLEMENTACAO} target="_blank" rel="noopener">
-                  <Row name="Implementação SÓC.IA" what="Eu monto a IA no seu escritório, junto com você, em 15 dias." />
+                  <Row name="Implementação SÓC.IA" what="Em 30 dias, implemento inteligência artificial personalizada no seu escritório, transformando seus processos e padrões em uma operação mais eficiente e automatizada." />
                 </a>
               </li>
               <li className="border-b border-[#efe9e1]/15">
@@ -135,7 +135,7 @@ export default function LinksPage() {
             <ul className="mt-4 border-t border-[#efe9e1]/15">
               <li className="border-b border-[#efe9e1]/15">
                 <OpenSheet target="d-sos" className={ROW}>
-                  <Row name="Consultoria S.O.S" what="3 meses comigo para organizar processos, responsabilidades e gestão." />
+                  <Row name="Consultoria S.O.S" what="3 meses comigo como sua sócia de gestão para estruturar seu escritório, organizar processos, desenvolver sua equipe e implementar inteligência artificial integrada à sua operação." />
                 </OpenSheet>
               </li>
               <li className="border-b border-[#efe9e1]/15">
@@ -197,7 +197,7 @@ export default function LinksPage() {
           </h3>
         </div>
         <div className="sheet-body">
-          <p>3 meses comigo para estruturar processos, responsabilidades e gestão.</p>
+          <p>3 meses comigo como sua sócia de gestão para estruturar seu escritório, organizar processos, desenvolver sua equipe e implementar inteligência artificial integrada à sua operação.</p>
           <p>
             <b>O que fica estruturado</b>
           </p>
