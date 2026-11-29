@@ -19,7 +19,7 @@ const BIO_UTM = "utm_source=instagram&utm_medium=bio&utm_campaign=link-na-bio";
 const withBioUtm = (url: string, content: string) =>
   `${url}?${BIO_UTM}&utm_content=${encodeURIComponent(content)}`;
 
-const IMPLEMENTACAO = withBioUtm("https://consultoria.metodosocia.com.br", "implementacao");
+const IMPLEMENTACAO = withBioUtm("https://implementacao.metodosocia.com.br", "implementacao");
 const CONSULTORIA_SOS = withBioUtm("https://consultoria.metodosocia.com.br", "consultoria-sos");
 
 const ROW =
