@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 /** Mesmo destino e UTMs do botão da Implementação em /links. */
 const IMPLEMENTACAO =
-  "https://consultoria.metodosocia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=link-na-bio&utm_content=implementacao";
+  "https://implementacao.metodosocia.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=link-na-bio&utm_content=implementacao";
 
 const NAO_PRECISA = ["Saber programar", "Trocar o sistema do escritório", "Parar a operação para começar"];
 const PRECISA = ["Claude, no computador", "Um problema que se repete", "Vontade de resolver hoje"];
