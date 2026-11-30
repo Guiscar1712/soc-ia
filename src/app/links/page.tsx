@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MATERIAIS } from "../material/materials";
 
 export const metadata: Metadata = {
   title: "Nathalia Fava",
@@ -104,7 +103,7 @@ export default function LinksPage() {
             <ul className="mt-4 border-t border-[#efe9e1]/15">
               <li className="border-b border-[#efe9e1]/15">
                 <Link className={ROW} href="/material">
-                  <Row name="Materiais gratuitos" what={`${MATERIAIS.length} skills para o Claude, prontas para baixar e usar hoje.`} />
+                  <Row name="Materiais gratuitos" what="Materiais prontos para baixar e usar hoje no seu escritório." />
                 </Link>
               </li>
               <li className="border-b border-[#efe9e1]/15">
