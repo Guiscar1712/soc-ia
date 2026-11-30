@@ -19,6 +19,7 @@ const withBioUtm = (url: string, content: string) =>
   `${url}?${BIO_UTM}&utm_content=${encodeURIComponent(content)}`;
 
 const IMPLEMENTACAO = withBioUtm("https://implementacao.metodosocia.com.br", "implementacao");
+const DESIGN_SYSTEM = withBioUtm("https://design.metodosocia.com.br", "design-system");
 const CONSULTORIA_SOS = withBioUtm("https://consultoria.metodosocia.com.br", "consultoria-sos");
 
 const ROW =
@@ -118,6 +119,14 @@ export default function LinksPage() {
                     what="Skills, prompts e guias prontos para você instalar sozinha. R$ 97, pagamento único."
                   />
                 </Link>
+              </li>
+              <li className="border-b border-[#efe9e1]/15">
+                <a className={ROW} href={DESIGN_SYSTEM} target="_blank" rel="noopener">
+                  <Row
+                    name="Design System SÓC.IA"
+                    what="Duas skills para o Claude: uma cria a sua marca, a outra faz o mês de posts."
+                  />
+                </a>
               </li>
             </ul>
           </section>
