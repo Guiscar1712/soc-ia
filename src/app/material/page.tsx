@@ -94,7 +94,7 @@ export default function MaterialPage() {
                 Pegue de graça o que eu uso para o meu escritório <span className="accent">andar sem mim.</span>
               </h1>
               <p className="mt-5 max-w-[27rem] text-[16px] font-light leading-relaxed text-[#efe9e1]/80 md:mt-6 md:text-[17px]">
-                {MATERIAIS.length} skills prontas para o Claude. Você escolhe, baixa e usa hoje. Não é curso, não tem
+                {MATERIAIS.length} materiais prontos. Você escolhe, baixa e usa hoje. Não é curso, não tem
                 aula para assistir antes.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-9">
