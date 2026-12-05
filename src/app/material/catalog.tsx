@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { Material } from "./materials";
 
@@ -101,6 +102,16 @@ export function Catalog({ items }: { items: Material[] }) {
                     </div>
 
                     <div className="md:col-span-5">
+                      {m.image && (
+                        <Image
+                          src={m.image.src}
+                          alt={m.image.alt}
+                          width={m.image.width}
+                          height={m.image.height}
+                          sizes="(min-width: 768px) 320px, 70vw"
+                          className="mx-auto mb-6 h-auto w-[min(70vw,20rem)]"
+                        />
+                      )}
                       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9a6236]">Como usar</p>
                       <ol className="mt-4">
                         {m.steps.map(([title, body], n) => (
