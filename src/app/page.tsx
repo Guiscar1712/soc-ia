@@ -5,6 +5,8 @@ import { CheckoutTracking } from "@/components/checkout-tracking";
 import { SKILLS } from "@/components/box-carousel";
 import { PRICE_VALUE, REQUIREMENTS } from "@/components/ui";
 import { Ebooks } from "@/components/caixa/ebooks";
+import { Skills } from "@/components/caixa/skills";
+import { ScrollReveal } from "@/components/caixa/reveal";
 import { Closing, Faq, Offer } from "@/components/caixa/closing";
 import { BUY_LABEL, BuyLink, EYEBROW, PriceLine, TITLE, Wordmark } from "@/components/caixa/parts";
 import { EBOOK_PAGES, EBOOKS, GUIDES, IN_EACH, OAB, PROBLEMS, QUESTIONS, STEPS } from "@/components/caixa/content";
@@ -26,6 +28,7 @@ export default function Home() {
     <div className="mat">
       <CheckoutTracking />
       <SmoothScroll />
+      <ScrollReveal />
       <header className="absolute inset-x-0 top-0 z-30 text-[#efe9e1]">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 md:h-20 md:px-10">
           <a href="#top" aria-label="Caixa Preta SÓC.IA, início" className="flex min-h-11 items-center">
@@ -91,7 +94,7 @@ export default function Home() {
         {/* O problema, dito do jeito que acontece. */}
         <section className="bg-[#f6f2ec] pb-20 pt-[16vw] md:pb-32 md:pt-[9vw]">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
-            <h2 className={`reveal mx-auto mt-10 max-w-5xl text-center text-[clamp(2.1rem,6.2vw,5.8rem)] tracking-[-0.04em] ${TITLE}`}>
+            <h2 className={`mx-auto mt-10 max-w-5xl text-center text-[clamp(2.1rem,6.2vw,5.8rem)] tracking-[-0.04em] ${TITLE}`}>
               O que só você{" "}
               <Pill src="/caixa/pill-a.jpg" alt="Nathalia Fava sorrindo, com as mãos juntas" pos="50% 18%" /> sabe fazer
               é um gargalo. <span className="accent">O que ninguém</span>{" "}
@@ -113,7 +116,7 @@ export default function Home() {
         <section id="dentro" className="thread dark scroll-mt-10 py-20 md:py-36">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
             <div className="grid items-center gap-12 md:grid-cols-12 md:gap-16">
-              <div className="reveal relative mx-auto aspect-[1122/1402] w-[min(70vw,19rem)] md:col-span-5 md:w-full">
+              <div data-rv="scale" className="relative mx-auto aspect-[1122/1402] w-[min(70vw,19rem)] md:col-span-5 md:w-full">
                 <Image
                   src="/images/caixa-preta-box.webp"
                   alt="Caixa Preta SÓC.IA aberta com o guia de boas-vindas, o guia do primeiro projeto, um POP e um contrato"
@@ -147,28 +150,40 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mx-auto mt-24 max-w-4xl text-center md:mt-40">
-              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-bronze">{SKILLS.length} skills para a rotina</p>
-              <p className="mx-auto mt-6 max-w-xl text-lg font-light leading-relaxed text-[#efe9e1]/75">
-                Skill é uma instrução que fica salva no seu Claude. Você ensina uma vez. Ele faz do seu jeito toda vez
-                que a tarefa aparecer.
-              </p>
-              <ul className="mt-12 space-y-8 md:mt-16 md:space-y-9">
-                {SKILLS.map(([name, what]) => (
-                  <li key={name} className="group">
-                    <p className="font-display text-[clamp(1.9rem,5.4vw,4.4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-[#efe9e1] transition-colors duration-300 md:text-[#efe9e1]/40 md:group-hover:text-[#efe9e1]">
-                      {name}
-                    </p>
-                    <p className="mx-auto mt-2.5 max-w-md text-[15px] leading-relaxed text-[#efe9e1]/55 transition-colors duration-300 first-letter:uppercase md:group-hover:text-[#e2c9a0]">
-                      {what}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <p className="mx-auto mt-14 max-w-2xl text-[15px] leading-loose text-[#efe9e1]/60 md:mt-20">
-                <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.26em] text-bronze">E os guias para começar</span>
-                {GUIDES.join(" · ")}
-              </p>
+            <div className="mt-24 md:mt-40">
+              <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-16">
+                <div className="md:col-span-7">
+                  <p className={`${EYEBROW} text-bronze`}>
+                    {SKILLS.length} skills para a rotina
+                    <span className="h-px w-16 bg-current opacity-40" aria-hidden="true" />
+                  </p>
+                  <h3 className={`mt-7 text-[clamp(2rem,4.4vw,3.8rem)] ${TITLE}`}>
+                    Você ensina uma vez. <span className="accent">Ela faz do seu jeito.</span>
+                  </h3>
+                </div>
+                <p className="text-lg font-light leading-relaxed text-[#efe9e1]/70 md:col-span-5">
+                  Skill é uma instrução que fica salva no seu Claude. Toda vez que a tarefa aparecer, ele segue o padrão
+                  do seu escritório, sem você explicar de novo.
+                </p>
+              </div>
+
+              <div className="mt-12 md:mt-20">
+                <Skills items={SKILLS.map(([name, what]) => [name, what] as const)} />
+              </div>
+
+              <div className="mt-16 grid gap-6 md:mt-28 md:grid-cols-12 md:gap-16">
+                <p className="font-display text-2xl font-semibold uppercase leading-[1.05] tracking-[-0.02em] md:col-span-4">
+                  E os guias <span className="accent">para começar.</span>
+                </p>
+                <ul className="grid gap-x-10 gap-y-3 text-[16px] leading-relaxed text-[#efe9e1]/70 sm:grid-cols-2 md:col-span-8">
+                  {GUIDES.map((g) => (
+                    <li key={g} className="flex gap-4">
+                      <span className="mt-[0.75em] h-px w-4 shrink-0 bg-bronze" aria-hidden="true" />
+                      {g}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -180,7 +195,7 @@ export default function Home() {
               {EBOOKS.length} materiais · {EBOOK_PAGES} páginas
               <span className="h-px w-16 bg-current opacity-40" aria-hidden="true" />
             </p>
-            <h2 className={`reveal mt-7 max-w-4xl text-[clamp(2.3rem,5.6vw,5rem)] ${TITLE}`}>
+            <h2 className={`mt-7 max-w-4xl text-[clamp(2.3rem,5.6vw,5rem)] ${TITLE}`}>
               Seu escritório é uma empresa. <span className="accent">Agora com o manual de uma.</span>
             </h2>
 
@@ -249,7 +264,7 @@ export default function Home() {
         {/* Como funciona: você implementa. */}
         <section className="thread dark py-20 md:py-36">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
-            <h2 className={`reveal mx-auto max-w-5xl text-center text-[clamp(2.3rem,6vw,5.4rem)] ${TITLE}`}>
+            <h2 className={`mx-auto max-w-5xl text-center text-[clamp(2.3rem,6vw,5.4rem)] ${TITLE}`}>
               Sem aula para assistir. <span className="accent">Você instala e usa.</span>
             </h2>
             <ol className="mt-14 grid gap-12 sm:grid-cols-2 md:mt-24 md:grid-cols-4 md:gap-10">
@@ -267,7 +282,7 @@ export default function Home() {
         {/* Quem criou. */}
         <section id="quem" className="thread scroll-mt-10 bg-[#f6f2ec] py-20 md:py-32">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2 md:items-center md:gap-16 md:px-10">
-            <div className="photo-hover reveal arch relative mx-auto aspect-[4/5] w-full max-w-[19rem] md:max-w-md">
+            <div data-rv="scale" className="photo-hover arch relative mx-auto aspect-[4/5] w-full max-w-[19rem] md:max-w-md">
               <Image
                 src="/caixa/quem.jpg"
                 alt="Nathalia Fava de terno branco, ajustando a gola"
