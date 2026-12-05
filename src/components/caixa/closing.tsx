@@ -9,6 +9,9 @@ import { EBOOK_PAGES, EBOOKS, FAQ, FOR_WHOM, NOT_INCLUDED } from "./content";
 const IMPLEMENTACAO =
   "https://implementacao.metodosocia.com.br/?utm_source=site&utm_medium=caixa-preta&utm_campaign=pagina-de-vendas&utm_content=implementacao";
 
+/** Preço dividido pelo número de ferramentas e materiais, arredondado para cima. */
+const PER_ITEM = Math.ceil(Number(PRICE_VALUE.replace(/\D/g, "")) / (SKILLS.length + EBOOKS.length));
+
 const INCLUDED = [
   `${SKILLS.length} skills com arquivo de instalação e guia de uso`,
   "Boas-vindas e Guia de início",
@@ -27,7 +30,7 @@ function Dash() {
 /** A oferta: tudo o que vem, para quem é, o que não faz parte e o preço. */
 export function Offer() {
   return (
-    <section id="oferta" className="thread dark scroll-mt-10 py-20 md:py-36">
+    <section id="oferta" className="thread dark scroll-mt-16 py-20 md:py-36">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 md:grid-cols-12 md:gap-16 md:px-10">
         <div className="md:col-span-7">
           <p className={`${EYEBROW} text-bronze`}>
@@ -45,7 +48,17 @@ export function Offer() {
               </li>
             ))}
           </ul>
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 sm:gap-10">
+          <div className="mt-14 max-w-xl">
+            <p className="font-display text-2xl font-semibold uppercase leading-[1.05] tracking-[-0.02em]">
+              Por que só <span className="accent">{PRICE_VALUE}?</span>
+            </p>
+            <p className="mt-4 text-[17px] font-light leading-relaxed text-[#efe9e1]/75">
+              Porque aqui quem implementa é você. Não tem aula, reunião nem a minha equipe dentro da sua operação: tem as
+              ferramentas, os manuais e os guias. Quando sou eu que implemento, é a Implementação SÓC.IA, outro
+              serviço.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-10">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Para quem é</p>
               <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-[#efe9e1]/75">
@@ -66,14 +79,20 @@ export function Offer() {
         </div>
 
         <div className="md:col-span-5">
-          <div className="md:sticky md:top-10 md:pt-16">
+          <div className="md:sticky md:top-24 md:pt-16">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Caixa Preta SÓC.IA</p>
             <p className="mt-3 text-[15px] leading-relaxed text-[#efe9e1]/65">
               {SKILLS.length} ferramentas, {EBOOKS.length} materiais e {EBOOK_PAGES} páginas. Um pagamento, sem mensalidade.
+              Dá menos de R$ {PER_ITEM} por ferramenta ou material.
             </p>
             <PriceLine big className="mt-6" />
             <BuyLink className="mt-8 w-full" />
-            <p className="mt-4 text-[13px] leading-relaxed text-[#efe9e1]/55">{REQUIREMENTS}</p>
+            <p className="mt-4 text-[13px] leading-relaxed text-[#efe9e1]/55">
+              {REQUIREMENTS}{" "}
+              <Link href="/privacidade" className="underline underline-offset-2 hover:text-[#efe9e1]">
+                Política de Privacidade
+              </Link>
+            </p>
           </div>
         </div>
       </div>
@@ -84,7 +103,7 @@ export function Offer() {
 /** Dúvidas: details nativo, sem JavaScript. */
 export function Faq() {
   return (
-    <section id="duvidas" className="thread scroll-mt-10 bg-[#efe9e1] py-20 md:py-32">
+    <section id="duvidas" className="thread scroll-mt-16 bg-[#efe9e1] py-20 md:py-32">
       <div className="mx-auto w-full max-w-4xl px-5 md:px-10">
         <h2 className={`text-center text-[clamp(2.3rem,5.4vw,4.4rem)] ${TITLE}`}>
           Perguntas que <span className="accent">sempre aparecem.</span>
@@ -173,11 +192,8 @@ export function Closing() {
       >
         SÓC.IA
       </p>
-      <p className="relative z-10 bg-ink px-5 pb-28 pt-6 text-center text-[13px] text-[#efe9e1]/50 md:pb-8">
-        <Link href="/privacidade" className="underline underline-offset-2 hover:text-[#efe9e1]">
-          Política de Privacidade
-        </Link>
-      </p>
+      {/* folga para o botão fixo do celular não cobrir a marca */}
+      <div className="h-20 md:hidden" aria-hidden="true" />
     </section>
   );
 }

@@ -3,12 +3,12 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { FloatingCta } from "@/components/floating-cta";
 import { CheckoutTracking } from "@/components/checkout-tracking";
 import { SKILLS } from "@/components/box-carousel";
-import { PRICE_VALUE, REQUIREMENTS } from "@/components/ui";
+import { CTA_HREF, PRICE_VALUE, REQUIREMENTS } from "@/components/ui";
 import { Ebooks } from "@/components/caixa/ebooks";
 import { Skills } from "@/components/caixa/skills";
 import { ScrollReveal } from "@/components/caixa/reveal";
 import { Closing, Faq, Offer } from "@/components/caixa/closing";
-import { BUY_LABEL, BuyLink, EYEBROW, PriceLine, TITLE, Wordmark } from "@/components/caixa/parts";
+import { Arrow, BUY_LABEL, BuyLink, EYEBROW, PriceLine, TITLE, Wordmark } from "@/components/caixa/parts";
 import { EBOOK_PAGES, EBOOKS, GUIDES, IN_EACH, OAB, PROBLEMS, QUESTIONS, STEPS } from "@/components/caixa/content";
 import "./material/material.css";
 
@@ -29,17 +29,27 @@ export default function Home() {
       <CheckoutTracking />
       <SmoothScroll />
       <ScrollReveal />
-      <header className="absolute inset-x-0 top-0 z-30 text-[#efe9e1]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 md:h-20 md:px-10">
+      {/* No computador o cabeçalho acompanha a rolagem, com o botão de compra sempre à mão.
+          No celular esse papel é do botão fixo no rodapé. */}
+      <header className="absolute inset-x-0 top-0 z-40 text-[#efe9e1] md:fixed md:bg-ink/80 md:backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 md:px-10">
           <a href="#top" aria-label="Caixa Preta SÓC.IA, início" className="flex min-h-11 items-center">
             <Wordmark />
           </a>
-          <nav className="ml-auto hidden items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-[#efe9e1]/70 md:flex" aria-label="Seções">
-            <a href="#dentro" className="hover:text-[#efe9e1]">O que tem dentro</a>
-            <a href="#manual" className="hover:text-[#efe9e1]">O manual</a>
-            <a href="#quem" className="hover:text-[#efe9e1]">Quem criou</a>
-            <a href="#duvidas" className="hover:text-[#efe9e1]">Dúvidas</a>
+          <nav className="ml-auto hidden items-center gap-7 font-mono text-[11px] uppercase tracking-[0.2em] text-[#efe9e1]/70 lg:flex" aria-label="Seções">
+            <a href="#dentro" className="flex min-h-11 items-center hover:text-[#efe9e1]">O que tem dentro</a>
+            <a href="#manual" className="flex min-h-11 items-center hover:text-[#efe9e1]">O manual</a>
+            <a href="#quem" className="flex min-h-11 items-center hover:text-[#efe9e1]">Quem criou</a>
+            <a href="#duvidas" className="flex min-h-11 items-center hover:text-[#efe9e1]">Dúvidas</a>
           </nav>
+          <a
+            href={CTA_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto hidden min-h-11 items-center gap-2.5 rounded-[4px] bg-bronze px-5 font-display text-[13px] font-bold uppercase text-ink transition-colors hover:bg-[#e2c9a0] md:inline-flex lg:ml-0"
+          >
+            {BUY_LABEL} <Arrow />
+          </a>
         </div>
       </header>
 
@@ -113,7 +123,7 @@ export default function Home() {
         </section>
 
         {/* O que tem dentro: as duas partes e a lista das ferramentas. */}
-        <section id="dentro" className="thread dark scroll-mt-10 py-20 md:py-36">
+        <section id="dentro" className="thread dark scroll-mt-16 py-20 md:py-36">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
             <div className="grid items-center gap-12 md:grid-cols-12 md:gap-16">
               <div data-rv="scale" className="relative mx-auto aspect-[1122/1402] w-[min(70vw,19rem)] md:col-span-5 md:w-full">
@@ -184,12 +194,17 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
+
+              <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-20">
+                <BuyLink className="w-full sm:w-auto" />
+                <PriceLine />
+              </div>
             </div>
           </div>
         </section>
 
         {/* O manual: a tese, o que foi adaptado à OAB e os seis materiais. */}
-        <section id="manual" className="thread scroll-mt-10 bg-[#efe9e1] py-20 md:py-36">
+        <section id="manual" className="thread scroll-mt-16 bg-[#efe9e1] py-20 md:py-36">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
             <p className={`${EYEBROW} text-[#9a6236]`}>
               {EBOOKS.length} materiais · {EBOOK_PAGES} páginas
@@ -276,11 +291,15 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <div className="mt-14 flex flex-col items-center gap-5 md:mt-20">
+              <BuyLink className="w-full sm:w-auto" />
+              <PriceLine />
+            </div>
           </div>
         </section>
 
         {/* Quem criou. */}
-        <section id="quem" className="thread scroll-mt-10 bg-[#f6f2ec] py-20 md:py-32">
+        <section id="quem" className="thread scroll-mt-16 bg-[#f6f2ec] py-20 md:py-32">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2 md:items-center md:gap-16 md:px-10">
             <div data-rv="scale" className="photo-hover arch relative mx-auto aspect-[4/5] w-full max-w-[19rem] md:max-w-md">
               <Image
@@ -306,6 +325,7 @@ export default function Home() {
                 </p>
               </div>
               <p className="hook mt-10 text-3xl">Nathalia Fava</p>
+              <BuyLink tone="ink" className="mt-10 w-full sm:w-auto" />
             </div>
           </div>
         </section>
