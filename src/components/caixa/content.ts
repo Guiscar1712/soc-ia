@@ -1,9 +1,9 @@
 /** Conteúdo da página de vendas da Caixa Preta SÓC.IA. As skills vêm de box-carousel (mesma lista das outras páginas). */
 
 export const PROBLEMS: [string, string][] = [
-  ["O padrão mora na sua cabeça", "Contrato, checklist, petição: cada um sai de um jeito, e só você sabe qual é o jeito certo."],
-  ["A IA responde genérico", "Sem o padrão do escritório, ela devolve um texto que serviria para qualquer advogado."],
-  ["O cliente chega por acaso", "Uma indicação aqui, um post ali. Ninguém anotou de onde veio cada contrato."],
+  ["Você é o gargalo", "Contrato, checklist, petição: se só você sabe o jeito certo, tudo espera por você."],
+  ["A IA devolve a média", "Sem o padrão do escritório, ela escreve o que serviria para qualquer advogado."],
+  ["Você não sabe o que funciona", "Se ninguém anota de onde veio cada contrato, não tem como saber o que repetir."],
 ];
 
 export const GUIDES = [

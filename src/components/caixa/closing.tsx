@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SKILLS } from "@/components/box-carousel";
-import { REQUIREMENTS } from "@/components/ui";
+import { PRICE_VALUE, REQUIREMENTS } from "@/components/ui";
 import { Arrow, BuyLink, EYEBROW, PriceLine, TITLE } from "./parts";
 import { EBOOK_PAGES, EBOOKS, FAQ, FOR_WHOM, NOT_INCLUDED } from "./content";
 
@@ -35,7 +35,7 @@ export function Offer() {
             <span className="h-px w-16 bg-current opacity-40" aria-hidden="true" />
           </p>
           <h2 className={`mt-7 text-[clamp(2.3rem,5.4vw,4.8rem)] ${TITLE}`}>
-            Tudo o que vem na <span className="accent">Caixa Preta SÓC.IA.</span>
+            Tudo isso <span className="accent">por {PRICE_VALUE}, uma vez.</span>
           </h2>
           <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
             {INCLUDED.map((item) => (
@@ -69,7 +69,7 @@ export function Offer() {
           <div className="md:sticky md:top-10 md:pt-16">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Caixa Preta SÓC.IA</p>
             <p className="mt-3 text-[15px] leading-relaxed text-[#efe9e1]/65">
-              {SKILLS.length} ferramentas, {EBOOKS.length} materiais e {EBOOK_PAGES} páginas. Você implementa.
+              {SKILLS.length} ferramentas, {EBOOKS.length} materiais e {EBOOK_PAGES} páginas. Um pagamento, sem mensalidade.
             </p>
             <PriceLine big className="mt-6" />
             <BuyLink className="mt-8 w-full" />
@@ -131,11 +131,11 @@ export function Closing() {
         <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 md:px-10 md:pt-40">
           <div className="md:w-[62%]">
             <h2 className={`text-[clamp(2.3rem,5.4vw,4.8rem)] ${TITLE}`}>
-              Tire o padrão do escritório <span className="accent">da sua cabeça.</span>
+              Você pode explicar de novo amanhã. <span className="accent">Ou ensinar uma vez.</span>
             </h2>
             <p className="mt-6 max-w-lg text-lg font-light leading-relaxed text-[#efe9e1]/75">
-              Escolha uma tarefa que se repete e comece por ela. O resto da Caixa Preta SÓC.IA fica guardado para a
-              próxima.
+              Escolha a tarefa que mais se repete e comece por ela hoje. O resto da Caixa Preta SÓC.IA fica guardado
+              para a próxima.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <BuyLink className="w-full sm:w-auto" />

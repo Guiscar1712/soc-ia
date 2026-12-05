@@ -3,7 +3,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { FloatingCta } from "@/components/floating-cta";
 import { CheckoutTracking } from "@/components/checkout-tracking";
 import { SKILLS } from "@/components/box-carousel";
-import { REQUIREMENTS } from "@/components/ui";
+import { PRICE_VALUE, REQUIREMENTS } from "@/components/ui";
 import { Ebooks } from "@/components/caixa/ebooks";
 import { Closing, Faq, Offer } from "@/components/caixa/closing";
 import { BUY_LABEL, BuyLink, EYEBROW, PriceLine, TITLE, Wordmark } from "@/components/caixa/parts";
@@ -60,18 +60,18 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-[30vw] pt-[17rem] md:justify-center md:px-10 md:pb-[16.5vw] md:pt-24">
-            <div className="rise max-w-[24rem] md:max-w-[44vw] lg:max-w-[33rem] [animation-delay:150ms]">
+          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-[30vw] pt-[17rem] md:justify-center md:px-10 md:pb-[18.5vw] md:pt-20">
+            <div className="rise max-w-[24rem] md:max-w-[46vw] lg:max-w-[37rem] [animation-delay:150ms]">
               <p className={`${EYEBROW} text-bronze`}>
                 Caixa Preta SÓC.IA
                 <span className="h-px w-12 bg-current opacity-50" aria-hidden="true" />
               </p>
-              <h1 className={`mt-5 text-[clamp(2rem,min(3.9vw,6.4svh),3.7rem)] ${TITLE}`}>
-                Seu escritório é uma empresa. <span className="accent">Hoje ele depende da sua memória.</span>
+              <h1 className={`mt-5 text-[clamp(2rem,min(3.35vw,5.5svh),3.2rem)] ${TITLE}`}>
+                Tire o escritório da sua cabeça. <span className="accent md:block">Sem contratar, sem curso, sem programar.</span>
               </h1>
               <p className="mt-5 max-w-[29rem] text-[16px] font-light leading-relaxed text-[#efe9e1]/80 md:mt-6 md:text-[17px]">
-                {SKILLS.length} ferramentas de IA para as tarefas que se repetem e {EBOOKS.length} materiais de gestão e
-                captação. Você instala, adapta ao seu padrão e aplica no seu ritmo.
+                {SKILLS.length} ferramentas de IA que aprendem o seu padrão e {EBOOKS.length} manuais de captação e
+                gestão, {EBOOK_PAGES} páginas. Você instala hoje e aplica no seu ritmo.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-9">
                 <BuyLink className="w-full sm:w-auto" />
@@ -92,11 +92,11 @@ export default function Home() {
         <section className="bg-[#f6f2ec] pb-20 pt-[16vw] md:pb-32 md:pt-[9vw]">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
             <h2 className={`reveal mx-auto mt-10 max-w-5xl text-center text-[clamp(2.1rem,6.2vw,5.8rem)] tracking-[-0.04em] ${TITLE}`}>
-              Você explica{" "}
-              <Pill src="/caixa/pill-a.jpg" alt="Nathalia Fava sorrindo, com as mãos juntas" pos="50% 18%" /> a mesma
-              tarefa toda semana. <span className="accent">E não sabe</span>{" "}
+              O que só você{" "}
+              <Pill src="/caixa/pill-a.jpg" alt="Nathalia Fava sorrindo, com as mãos juntas" pos="50% 18%" /> sabe fazer
+              é um gargalo. <span className="accent">O que ninguém</span>{" "}
               <Pill src="/caixa/pill-b.jpg" alt="Nathalia Fava sentada, olhando para o lado" pos="50% 22%" />{" "}
-              <span className="accent">de onde vem o próximo contrato.</span>
+              <span className="accent">mede é um chute.</span>
             </h2>
             <div className="mt-12 grid gap-8 md:mt-24 md:grid-cols-3 md:gap-12">
               {PROBLEMS.map(([title, body]) => (
@@ -128,12 +128,12 @@ export default function Home() {
                   <span className="h-px w-16 bg-current opacity-40" aria-hidden="true" />
                 </p>
                 <h2 className={`mt-7 text-[clamp(2.3rem,5.4vw,4.8rem)] ${TITLE}`}>
-                  As ferramentas <span className="accent">e o manual.</span>
+                  O que você leva <span className="accent">por {PRICE_VALUE}.</span>
                 </h2>
                 <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-12">
                   {[
-                    [SKILLS.length, "ferramentas", "Skills de IA, com arquivo de instalação e guia de uso, para as tarefas que o escritório repete."],
-                    [EBOOKS.length, "materiais", `PDFs de captação e gestão, ${EBOOK_PAGES} páginas, com uma tese só: o escritório é uma empresa.`],
+                    [SKILLS.length, "ferramentas", "Cada uma tira da sua cabeça uma tarefa que o escritório repete. Vem com arquivo de instalação e guia de uso."],
+                    [EBOOKS.length, "materiais", `${EBOOK_PAGES} páginas em PDF para responder as quatro perguntas que toda empresa responde.`],
                   ].map(([n, label, text]) => (
                     <div key={label}>
                       <p className="font-display text-[clamp(4.5rem,9vw,7.5rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-bronze">
@@ -150,8 +150,8 @@ export default function Home() {
             <div className="mx-auto mt-24 max-w-4xl text-center md:mt-40">
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-bronze">{SKILLS.length} skills para a rotina</p>
               <p className="mx-auto mt-6 max-w-xl text-lg font-light leading-relaxed text-[#efe9e1]/75">
-                Skill é uma instrução que fica salva no seu Claude. Você ensina uma vez como o trabalho é feito, e ele
-                aplica sempre que a tarefa pedir.
+                Skill é uma instrução que fica salva no seu Claude. Você ensina uma vez. Ele faz do seu jeito toda vez
+                que a tarefa aparecer.
               </p>
               <ul className="mt-12 space-y-8 md:mt-16 md:space-y-9">
                 {SKILLS.map(([name, what]) => (
@@ -202,8 +202,8 @@ export default function Home() {
               </div>
               <div className="space-y-5 text-[17px] font-light leading-relaxed text-[#5f5348] md:col-span-6">
                 <p>
-                  Advogado genérico compete por preço. Os materiais ajudam você a responder para quem trabalha, de onde
-                  vem cada contrato e quanto cada cliente deixa.
+                  Advogado genérico compete por preço. Para sair dessa comparação, você precisa de quatro respostas. Os
+                  materiais mostram como chegar em cada uma.
                 </p>
                 <p>
                   Eles pegam o que empresas comuns usam para crescer, com base em Alex Hormozi ($100M Offers e $100M
@@ -250,7 +250,7 @@ export default function Home() {
         <section className="thread dark py-20 md:py-36">
           <div className="mx-auto w-full max-w-6xl px-5 md:px-10">
             <h2 className={`reveal mx-auto max-w-5xl text-center text-[clamp(2.3rem,6vw,5.4rem)] ${TITLE}`}>
-              Você implementa. <span className="accent">No seu ritmo.</span>
+              Sem aula para assistir. <span className="accent">Você instala e usa.</span>
             </h2>
             <ol className="mt-14 grid gap-12 sm:grid-cols-2 md:mt-24 md:grid-cols-4 md:gap-10">
               {STEPS.map(([title, body], i) => (
