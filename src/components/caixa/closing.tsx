@@ -5,9 +5,13 @@ import { PRICE_VALUE, REQUIREMENTS } from "@/components/ui";
 import { Arrow, BuyLink, EYEBROW, PriceLine, TITLE } from "./parts";
 import { EBOOK_PAGES, EBOOKS, FAQ, FOR_WHOM, NOT_INCLUDED } from "./content";
 
-/** Mesmo destino e UTMs do botão da Implementação em /links. */
-const IMPLEMENTACAO =
-  "https://implementacao.metodosocia.com.br/?utm_source=site&utm_medium=caixa-preta&utm_campaign=pagina-de-vendas&utm_content=implementacao";
+const UTM = "utm_source=site&utm_medium=caixa-preta&utm_campaign=pagina-de-vendas";
+
+/** Os outros caminhos, no fim da página: cada um leva para a página do próprio produto. */
+const OTHER_PATHS: [string, string, string][] = [
+  ["Prefere que eu implemente com você?", "Implementação SÓC.IA", `https://implementacao.metodosocia.com.br/?${UTM}&utm_content=implementacao`],
+  ["Quer a marca e os posts no mesmo padrão?", "Design System SÓC.IA", `https://design.metodosocia.com.br/?${UTM}&utm_content=design-system`],
+];
 
 /** Preço dividido pelo número de ferramentas e materiais, arredondado para cima. */
 const PER_ITEM = Math.ceil(Number(PRICE_VALUE.replace(/\D/g, "")) / (SKILLS.length + EBOOKS.length));
@@ -161,28 +165,34 @@ export function Closing() {
               <PriceLine />
             </div>
 
-            <a
-              href={IMPLEMENTACAO}
-              target="_blank"
-              rel="noopener"
-              className="group relative mt-14 flex items-center justify-between gap-5 overflow-hidden border-y border-[#efe9e1]/15 py-6 md:mt-20 md:py-7"
-            >
-              <span
-                className="absolute inset-0 origin-bottom scale-y-0 bg-bronze transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100"
-                aria-hidden="true"
-              />
-              <span className="relative transition-[transform,color] duration-300 group-hover:translate-x-4 group-hover:text-ink">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#efe9e1]/55 transition-colors duration-300 group-hover:text-ink/70">
-                  Prefere que eu implemente com você?
-                </span>
-                <span className="mt-2 block font-display text-[clamp(1.35rem,2.6vw,2.2rem)] font-semibold uppercase leading-[1.02] tracking-[-0.02em]">
-                  Implementação SÓC.IA
-                </span>
-              </span>
-              <span className="relative mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#efe9e1]/25 transition-colors duration-300 group-hover:border-ink group-hover:text-ink">
-                <Arrow />
-              </span>
-            </a>
+            <ul className="mt-14 border-t border-[#efe9e1]/15 md:mt-20">
+              {OTHER_PATHS.map(([question, name, href]) => (
+                <li key={name} className="border-b border-[#efe9e1]/15">
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    className="group relative flex items-center justify-between gap-5 overflow-hidden py-6 md:py-7"
+                  >
+                    <span
+                      className="absolute inset-0 origin-bottom scale-y-0 bg-bronze transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-y-100"
+                      aria-hidden="true"
+                    />
+                    <span className="relative transition-[transform,color] duration-300 group-hover:translate-x-4 group-hover:text-ink">
+                      <span className="block font-mono text-[11px] uppercase leading-relaxed tracking-[0.2em] text-[#efe9e1]/55 transition-colors duration-300 group-hover:text-ink/70">
+                        {question}
+                      </span>
+                      <span className="mt-2 block font-display text-[clamp(1.35rem,2.6vw,2.2rem)] font-semibold uppercase leading-[1.02] tracking-[-0.02em]">
+                        {name}
+                      </span>
+                    </span>
+                    <span className="relative mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#efe9e1]/25 transition-colors duration-300 group-hover:border-ink group-hover:text-ink">
+                      <Arrow />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
