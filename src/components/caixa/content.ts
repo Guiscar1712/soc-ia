@@ -7,12 +7,12 @@ export const PROBLEMS: [string, string][] = [
 ];
 
 export const GUIDES = [
-  "Boas-vindas e Guia de início, para instalar a primeira ferramenta e conferir o resultado",
-  "Mapa do caso, para ver a jornada e onde usar cada ferramenta",
-  "Manual do Claude para o escritório, com orientações de uso e cuidados com dados",
-  "30 prompts para copiar, colar e adaptar",
-  "Como criar o seu primeiro projeto no Claude, passo a passo",
-  "5 POPs de exemplo, com prompts para adaptar à sua rotina",
+  "Boas-vindas e Guia de início",
+  "Mapa do caso",
+  "Manual do Claude para o escritório",
+  "30 prompts para copiar e adaptar",
+  "Primeiro projeto no Claude, passo a passo",
+  "5 POPs de exemplo",
 ];
 
 export const QUESTIONS = [

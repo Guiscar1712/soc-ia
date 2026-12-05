@@ -37,15 +37,15 @@ export function Offer() {
           <h2 className={`mt-7 text-[clamp(2.3rem,5.4vw,4.8rem)] ${TITLE}`}>
             Tudo o que vem na <span className="accent">Caixa Preta SÓC.IA.</span>
           </h2>
-          <ul className="mt-10 border-b border-[#efe9e1]/15">
+          <ul className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
             {INCLUDED.map((item) => (
-              <li key={item} className="flex gap-4 border-t border-[#efe9e1]/15 py-4 text-[17px] leading-relaxed text-[#efe9e1]/85">
+              <li key={item} className="flex gap-4 text-[17px] leading-relaxed text-[#efe9e1]/85">
                 <Dash />
                 {item}
               </li>
             ))}
           </ul>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 sm:gap-10">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Para quem é</p>
               <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-[#efe9e1]/75">
@@ -66,7 +66,7 @@ export function Offer() {
         </div>
 
         <div className="md:col-span-5">
-          <div className="border-y border-bronze/60 py-9 md:sticky md:top-10">
+          <div className="md:sticky md:top-10 md:pt-16">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">Caixa Preta SÓC.IA</p>
             <p className="mt-3 text-[15px] leading-relaxed text-[#efe9e1]/65">
               {SKILLS.length} ferramentas, {EBOOKS.length} materiais e {EBOOK_PAGES} páginas. Você implementa.

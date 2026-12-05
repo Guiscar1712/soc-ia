@@ -98,7 +98,7 @@ export default function Home() {
               <Pill src="/caixa/pill-b.jpg" alt="Nathalia Fava sentada, olhando para o lado" pos="50% 22%" />{" "}
               <span className="accent">de onde vem o próximo contrato.</span>
             </h2>
-            <div className="mt-12 grid gap-8 border-t border-ink/15 pt-8 md:mt-24 md:grid-cols-3">
+            <div className="mt-12 grid gap-8 md:mt-24 md:grid-cols-3 md:gap-12">
               {PROBLEMS.map(([title, body]) => (
                 <div key={title}>
                   <p className="font-display text-xl font-semibold uppercase leading-[1.05] tracking-[-0.02em]">{title}</p>
@@ -130,47 +130,45 @@ export default function Home() {
                 <h2 className={`mt-7 text-[clamp(2.3rem,5.4vw,4.8rem)] ${TITLE}`}>
                   As ferramentas <span className="accent">e o manual.</span>
                 </h2>
-                <dl className="mt-10 border-b border-[#efe9e1]/15">
+                <div className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-12">
                   {[
-                    ["Ferramentas", `${SKILLS.length} skills de IA, com arquivo de instalação e guia de uso, para as tarefas que o escritório repete.`],
-                    ["Manual", `${EBOOKS.length} materiais em PDF, ${EBOOK_PAGES} páginas, sobre captação e gestão, com uma tese só: o escritório é uma empresa.`],
-                  ].map(([term, text]) => (
-                    <div key={term} className="grid gap-2 border-t border-[#efe9e1]/15 py-6 md:grid-cols-[10rem_1fr] md:gap-6">
-                      <dt className="font-display text-2xl font-semibold uppercase tracking-[-0.02em]">{term}</dt>
-                      <dd className="text-[17px] font-light leading-relaxed text-[#efe9e1]/75">{text}</dd>
+                    [SKILLS.length, "ferramentas", "Skills de IA, com arquivo de instalação e guia de uso, para as tarefas que o escritório repete."],
+                    [EBOOKS.length, "materiais", `PDFs de captação e gestão, ${EBOOK_PAGES} páginas, com uma tese só: o escritório é uma empresa.`],
+                  ].map(([n, label, text]) => (
+                    <div key={label}>
+                      <p className="font-display text-[clamp(4.5rem,9vw,7.5rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-bronze">
+                        {n}
+                      </p>
+                      <p className="mt-3 font-display text-2xl font-semibold uppercase tracking-[-0.02em]">{label}</p>
+                      <p className="mt-3 text-[16px] font-light leading-relaxed text-[#efe9e1]/70">{text}</p>
                     </div>
                   ))}
-                </dl>
+                </div>
               </div>
             </div>
 
-            <div className="mt-20 md:mt-32">
-              <p className={`${EYEBROW} text-bronze`}>
-                {SKILLS.length} skills para a rotina
-                <span className="h-px w-16 bg-current opacity-40" aria-hidden="true" />
-              </p>
-              <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-[#efe9e1]/75">
+            <div className="mx-auto mt-24 max-w-4xl text-center md:mt-40">
+              <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-bronze">{SKILLS.length} skills para a rotina</p>
+              <p className="mx-auto mt-6 max-w-xl text-lg font-light leading-relaxed text-[#efe9e1]/75">
                 Skill é uma instrução que fica salva no seu Claude. Você ensina uma vez como o trabalho é feito, e ele
                 aplica sempre que a tarefa pedir.
               </p>
-              <ul className="mt-10 grid border-t border-[#efe9e1]/15 md:grid-cols-2 md:gap-x-16">
+              <ul className="mt-12 space-y-8 md:mt-16 md:space-y-9">
                 {SKILLS.map(([name, what]) => (
-                  <li key={name} className="border-b border-[#efe9e1]/15 py-6">
-                    <p className="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold uppercase leading-[1.02] tracking-[-0.02em]">
+                  <li key={name} className="group">
+                    <p className="font-display text-[clamp(1.9rem,5.4vw,4.4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-[#efe9e1] transition-colors duration-300 md:text-[#efe9e1]/40 md:group-hover:text-[#efe9e1]">
                       {name}
                     </p>
-                    <p className="mt-2 text-[16px] leading-relaxed text-[#efe9e1]/60 first-letter:uppercase">{what}</p>
+                    <p className="mx-auto mt-2.5 max-w-md text-[15px] leading-relaxed text-[#efe9e1]/55 transition-colors duration-300 first-letter:uppercase md:group-hover:text-[#e2c9a0]">
+                      {what}
+                    </p>
                   </li>
                 ))}
-                <li className="border-b border-[#efe9e1]/15 py-6">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze">E os guias para começar</p>
-                  <ul className="mt-3 space-y-1.5 text-[15px] leading-relaxed text-[#efe9e1]/60">
-                    {GUIDES.map((g) => (
-                      <li key={g}>{g}</li>
-                    ))}
-                  </ul>
-                </li>
               </ul>
+              <p className="mx-auto mt-14 max-w-2xl text-[15px] leading-loose text-[#efe9e1]/60 md:mt-20">
+                <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.26em] text-bronze">E os guias para começar</span>
+                {GUIDES.join(" · ")}
+              </p>
             </div>
           </div>
         </section>
@@ -191,11 +189,11 @@ export default function Home() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9a6236]">
                   Toda empresa que cresce sabe responder
                 </p>
-                <ol className="mt-4 border-b border-ink/15">
+                <ol className="mt-6 space-y-5">
                   {QUESTIONS.map((q, i) => (
-                    <li key={q} className="flex items-baseline gap-5 border-t border-ink/15 py-4">
+                    <li key={q} className="flex items-baseline gap-5">
                       <span className="font-display text-xl font-semibold text-bronze">{i + 1}</span>
-                      <span className="font-display text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold uppercase leading-[1.05] tracking-[-0.02em]">
+                      <span className="font-display text-[clamp(1.5rem,2.9vw,2.4rem)] font-semibold uppercase leading-[1] tracking-[-0.03em]">
                         {q}
                       </span>
                     </li>
@@ -254,11 +252,11 @@ export default function Home() {
             <h2 className={`reveal mx-auto max-w-5xl text-center text-[clamp(2.3rem,6vw,5.4rem)] ${TITLE}`}>
               Você implementa. <span className="accent">No seu ritmo.</span>
             </h2>
-            <ol className="mt-12 grid border-t border-[#efe9e1]/15 md:mt-20 md:grid-cols-4">
+            <ol className="mt-14 grid gap-12 sm:grid-cols-2 md:mt-24 md:grid-cols-4 md:gap-10">
               {STEPS.map(([title, body], i) => (
-                <li key={title} className="border-b border-[#efe9e1]/15 py-7 md:border-b-0 md:border-l md:px-6 md:first:border-l-0 md:first:pl-0">
-                  <p className="font-display text-xl font-semibold text-bronze">{i + 1}</p>
-                  <p className="mt-3 font-display text-xl font-semibold uppercase leading-[1.05] tracking-[-0.02em]">{title}</p>
+                <li key={title}>
+                  <p className="font-display text-[clamp(4rem,7vw,6rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-bronze">{i + 1}</p>
+                  <p className="mt-5 font-display text-xl font-semibold uppercase leading-[1.05] tracking-[-0.02em]">{title}</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-[#efe9e1]/60">{body}</p>
                 </li>
               ))}
