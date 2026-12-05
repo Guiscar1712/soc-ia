@@ -204,12 +204,12 @@ export default function Home() {
               </div>
               <div className="space-y-5 text-[17px] font-light leading-relaxed text-[#5f5348] md:col-span-6">
                 <p>
-                  Advogado genérico compete por preço. Quem sabe para quem trabalha, de onde vem cada contrato e quanto
-                  cada cliente deixa vira a escolha óbvia.
+                  Advogado genérico compete por preço. Os materiais ajudam você a responder para quem trabalha, de onde
+                  vem cada contrato e quanto cada cliente deixa.
                 </p>
                 <p>
-                  Os materiais pegam o que empresas comuns usam para crescer, com base em Alex Hormozi ($100M Offers e
-                  $100M Leads), e adaptam à advocacia.
+                  Eles pegam o que empresas comuns usam para crescer, com base em Alex Hormozi ($100M Offers e $100M
+                  Leads), e adaptam à advocacia.
                 </p>
                 <ul className="grid gap-x-6 gap-y-2 pt-2 font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink/75 sm:grid-cols-2">
                   {OAB.map((rule) => (
