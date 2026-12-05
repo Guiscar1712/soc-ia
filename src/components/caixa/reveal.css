@@ -1,0 +1,22 @@
+/* Entrada dos blocos durante a rolagem. Só vale depois que o script marca a página (rv-on),
+   então sem JavaScript ou com movimento reduzido nada fica escondido. */
+.rv-on [data-rv] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.75, 0.12, 1) var(--rv-d, 0ms),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--rv-d, 0ms);
+}
+/* título: sobe de mais longe e mais devagar que o resto */
+.rv-on [data-rv="title"] {
+  transform: translate3d(0, 64px, 0);
+  transition-duration: 1.1s, 1.3s;
+}
+/* foto e imagem do produto: cresce um pouco ao entrar */
+.rv-on [data-rv="scale"] {
+  transform: translate3d(0, 28px, 0) scale(0.9);
+}
+.rv-on [data-rv].is-in {
+  opacity: 1;
+  transform: none;
+}
