@@ -3,7 +3,7 @@ export type Material = {
   /** Nome curto, usado na lista. */
   name: string;
   /** Frente do escritório que o material atende; vira o filtro da biblioteca. */
-  kind: "Organização" | "Comercial" | "Atendimento" | "Peças" | "Pesquisa";
+  kind: "Marketing" | "Organização" | "Comercial" | "Atendimento" | "Peças" | "Pesquisa";
   /** Título do material; o trecho em `hook` fecha a frase. */
   title: string;
   hook: string;
@@ -15,6 +15,8 @@ export type Material = {
   requires: string;
   /** Link do download: checkout gratuito da Eduzz, que entrega a skill e o guia "Leia primeiro". */
   href?: string;
+  /** Imagem opcional do material, mostrada no item aberto. */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 const EDUZZ = "https://chk.eduzz.com/";
@@ -27,6 +29,24 @@ const CLAUDE = "Requer Claude no computador, com a criação de arquivos ligada.
 /** Cada material gratuito entra aqui; a biblioteca lista na ordem e cria os filtros por frente.
     Textos tirados do guia "Leia primeiro" de cada skill (pasta "Material gratuito" no Drive). */
 export const MATERIAIS: Material[] = [
+  {
+    id: "prompts-muse",
+    name: "Prompts para o Muse",
+    kind: "Marketing",
+    title: "Muse no marketing jurídico,",
+    hook: "com os prompts prontos.",
+    problem: "Você abre o Muse para cuidar do marketing do escritório e não sabe o que pedir. O conteúdo sai sem falar com o seu cliente.",
+    lead: "Um passo a passo com os prompts prontos para descobrir o seu cliente, entender o que ele procura e escrever para ele.",
+    gain: "Você não começa do zero: copia o prompt, cola no Muse e segue a ordem.",
+    steps: [
+      ["Baixe o passo a passo", "Ele traz os prompts na ordem de uso."],
+      ["Copie e cole no Muse", "Comece pelo primeiro: descobrir o seu cliente."],
+      ["Siga a sequência", "Depois, entenda o que ele procura e escreva para ele."],
+    ],
+    requires: "Requer acesso ao Muse, que não está incluído.",
+    href: `${EDUZZ}40QRYG3J9B`,
+    image: { src: "/material/muse.webp", alt: "Muse, o mascote, de terno azul e gravata, acenando com papéis na mão", width: 770, height: 550 },
+  },
   {
     id: "obsidian",
     name: "Obsidian: cérebro para IA",
