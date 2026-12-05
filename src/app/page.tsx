@@ -60,7 +60,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-[30vw] pt-[17rem] md:justify-center md:px-10 md:pb-[18.5vw] md:pt-20">
+          <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-[30vw] pt-[17rem] md:justify-center md:px-10 md:pb-[17.3vw] md:pt-20">
             <div className="rise max-w-[24rem] md:max-w-[46vw] lg:max-w-[37rem] [animation-delay:150ms]">
               <p className={`${EYEBROW} text-bronze`}>
                 Caixa Preta SÓC.IA
