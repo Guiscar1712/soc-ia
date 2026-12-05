@@ -18,14 +18,14 @@ const ITEMS = SKILLS.length + EBOOKS.length;
 /** Preço dividido pelo número de ferramentas e materiais, arredondado para cima. */
 const PER_ITEM = Math.ceil(67 / ITEMS);
 
-// Remarketing: quem já viu a Caixa Preta SÓC.IA e não levou. Oferta de R$ 67, sem a confirmação da skill gratuita.
+// Oferta de R$ 67 mostrada depois que a pessoa baixa uma skill gratuita, sem a confirmação de envio.
 export const metadata: Metadata = {
-  title: `Caixa Preta SÓC.IA | Você já viu. Agora por ${VALUE}`,
+  title: `Caixa Preta SÓC.IA | Você baixou uma skill. Leve a caixa inteira por ${VALUE}`,
   description: `${SKILLS.length} ferramentas de IA e ${EBOOKS.length} manuais de captação e gestão para o seu escritório. Caixa Preta SÓC.IA por ${VALUE}, pagamento único.`,
   robots: { index: false, follow: false },
 };
 
-/** O que costuma segurar a compra, com a resposta curta. Fatos das dúvidas da página principal. */
+/** As dúvidas de quem acabou de baixar uma skill, com a resposta curta. Fatos das dúvidas da página principal. */
 const OBJECTIONS: [string, string][] = [
   ["\"Não sei usar IA.\"", "Cada ferramenta vem com guia de instalação e de uso. Você começa por uma só e segue o passo a passo."],
   ["\"Não tenho tempo para implementar.\"", "Não tem aula para assistir. Escolha a tarefa que mais se repete, instale a ferramenta dela e use no próximo caso."],
@@ -79,7 +79,7 @@ export default function RemarketingOffer() {
       </header>
 
       <main>
-        {/* Abertura: fala com quem já viu a oferta. */}
+        {/* Abertura: fala com quem acabou de baixar uma skill. */}
         <section id="top" className="relative z-10 flex min-h-svh flex-col bg-ink text-[#efe9e1]">
           <div className="absolute inset-0 overflow-hidden">
             <div className="absolute left-1/2 top-0 h-[88%] w-full -translate-x-1/2 md:left-[66%] md:w-[44%]">
@@ -105,11 +105,12 @@ export default function RemarketingOffer() {
                 <span className="h-px w-12 bg-current opacity-50" aria-hidden="true" />
               </p>
               <h1 className={`mt-5 text-[clamp(2rem,min(3.35vw,5.5svh),3.2rem)] ${TITLE}`}>
-                Você viu e não levou. <span className="accent md:block">Leve agora por {VALUE}.</span>
+                Você baixou uma skill. <span className="accent md:block">Leve a caixa inteira por {VALUE}.</span>
               </h1>
               <p className="mt-5 max-w-[29rem] text-[16px] font-light leading-relaxed text-[#efe9e1]/80 md:mt-6 md:text-[17px]">
-                A mesma Caixa Preta SÓC.IA: {SKILLS.length} ferramentas de IA que aprendem o seu padrão e {EBOOKS.length}{" "}
-                manuais de captação e gestão, {EBOOK_PAGES} páginas. Um pagamento, sem mensalidade.
+                Uma skill cuida de uma tarefa. A Caixa Preta SÓC.IA traz {SKILLS.length} ferramentas de IA que aprendem
+                o seu padrão e {EBOOKS.length} manuais de captação e gestão, {EBOOK_PAGES} páginas. Um pagamento, sem
+                mensalidade.
               </p>
               <div className="mt-7 md:mt-9">
                 <Buy />
@@ -125,11 +126,11 @@ export default function RemarketingOffer() {
           </div>
         </section>
 
-        {/* O que segurou a compra, respondido sem rodeio. */}
+        {/* As dúvidas antes de levar, respondidas sem rodeio. */}
         <section className="bg-[#f6f2ec] pb-20 pt-[16vw] md:pb-32 md:pt-[9vw]">
           <div className="mx-auto w-full max-w-4xl px-5 md:px-10">
             <h2 className={`mt-10 text-center text-[clamp(2.2rem,6vw,5.2rem)] tracking-[-0.04em] ${TITLE}`}>
-              O que te segurou <span className="accent">da última vez?</span>
+              Cinco dúvidas <span className="accent">antes de levar.</span>
             </h2>
             <ul className="mt-12 space-y-10 md:mt-20 md:space-y-12">
               {OBJECTIONS.map(([doubt, answer]) => (
@@ -225,7 +226,7 @@ export default function RemarketingOffer() {
                   as ferramentas, os manuais e os guias.
                 </p>
                 <p>
-                  E porque você já conhece a Caixa Preta SÓC.IA. Esta página existe para quem viu a oferta e voltou.
+                  E porque você já baixou uma skill minha. Este preço é para quem chegou por ela.
                 </p>
               </div>
               <p className="hook mt-8 text-3xl">Nathalia Fava</p>
