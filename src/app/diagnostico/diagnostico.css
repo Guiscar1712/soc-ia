@@ -1,0 +1,395 @@
+/* Diagnóstico: uma pergunta por tela, no sistema visual das outras páginas da SÓC.IA
+   (material.css): título em caixa alta, rótulos em mono, bronze e a marca gigante na base. */
+
+.diag-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 72rem;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.diag-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  height: 3px;
+  background: rgb(239 233 225 / 0.1);
+}
+
+.diag-progress span {
+  display: block;
+  height: 100%;
+  background: var(--bronze);
+  transition: width 420ms var(--ease-out);
+}
+
+.diag-top {
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+.diag-top a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.diag-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 0 48px;
+}
+
+.diag-step {
+  animation: diag-in 520ms var(--ease-out) both;
+}
+
+.diag-step[data-back] {
+  animation-name: diag-in-back;
+}
+
+@keyframes diag-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes diag-in-back {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.diag-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: rgb(239 233 225 / 0.6);
+}
+
+.diag-eyebrow b {
+  font-weight: 400;
+  color: var(--bronze);
+}
+
+.diag-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.diag-back::after {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin-left: 8px;
+  background: rgb(239 233 225 / 0.25);
+}
+
+.diag-title {
+  margin-top: 8px;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 3.7vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  outline: none;
+}
+
+.diag-hint {
+  margin-top: 18px;
+  max-width: 27rem;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgb(239 233 225 / 0.8);
+}
+
+.diag-input {
+  display: block;
+  width: 100%;
+  margin-top: 26px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 1px solid rgb(239 233 225 / 0.28);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cream);
+  caret-color: var(--bronze);
+  font: inherit;
+  font-size: clamp(20px, 5.2vw, 26px);
+  font-weight: 300;
+  line-height: 1.3;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+
+.diag-input::placeholder {
+  color: rgb(239 233 225 / 0.3);
+}
+
+.diag-input:focus {
+  border-bottom-color: var(--bronze);
+  box-shadow: 0 1px 0 0 var(--bronze);
+}
+
+.diag-input[aria-invalid="true"] {
+  border-bottom-color: #e9a27f;
+}
+
+/* O preenchimento automático do navegador pinta o campo de azul claro: mantém o fundo escuro. */
+.diag-input:-webkit-autofill,
+.diag-input:-webkit-autofill:hover,
+.diag-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--cream);
+  caret-color: var(--bronze);
+  -webkit-box-shadow: 0 0 0 1000px var(--ink) inset;
+  transition: background-color 9999s ease-out;
+}
+
+.diag-choices {
+  margin-top: 24px;
+  display: grid;
+  gap: 8px;
+}
+
+/* Opções curtas cabem em duas colunas também no celular. */
+.diag-choices[data-short] {
+  grid-template-columns: 1fr 1fr;
+}
+
+.diag-choice,
+.diag-city-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid rgb(239 233 225 / 0.16);
+  border-radius: 4px;
+  background: rgb(12 10 8 / 0.55);
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.diag-choice[data-on],
+.diag-city-option[data-on] {
+  border-color: var(--bronze);
+  background: rgb(199 132 74 / 0.16);
+}
+
+.diag-key {
+  flex: 0 0 auto;
+  display: none;
+  width: 14px;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--bronze);
+}
+
+.diag-choice-label {
+  flex: 1;
+}
+
+.diag-tick {
+  flex: 0 0 auto;
+  color: var(--bronze);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.diag-choice[data-on] .diag-tick {
+  opacity: 1;
+}
+
+/* Busca de cidade: a lista aparece embaixo do campo enquanto a pessoa digita. */
+.diag-cities {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  /* Reserva a altura de duas sugestões para a tela não pular a cada letra. */
+  min-height: 106px;
+}
+
+.diag-hint a {
+  color: var(--ouro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.diag-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.diag-error {
+  min-height: 22px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e9a27f;
+}
+
+.diag-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.diag-step[data-final] .diag-actions {
+  margin-top: 32px;
+}
+
+.diag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bronze);
+  color: var(--ink);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.diag-enter {
+  display: none;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgb(239 233 225 / 0.55);
+}
+
+.diag-btn:focus-visible,
+.diag-back:focus-visible,
+.diag-choice:focus-visible,
+.diag-top a:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diag-key {
+    display: block;
+  }
+
+  .diag-enter {
+    display: inline;
+  }
+
+  .diag-choice:hover,
+  .diag-city-option:hover {
+    border-color: rgb(239 233 225 / 0.45);
+  }
+
+  .diag-choice[data-on]:hover {
+    border-color: var(--bronze);
+  }
+
+  .diag-btn:hover {
+    background: var(--ouro);
+  }
+
+  .diag-back:hover {
+    color: var(--ouro);
+  }
+}
+
+@media (max-width: 480px) {
+  .diag-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .diag-shell {
+    padding: 0 40px;
+  }
+
+  .diag-top {
+    height: 80px;
+  }
+
+  .diag-stage {
+    max-width: min(46vw, 35rem);
+    padding: 16px 0 72px;
+  }
+
+  .diag-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diag-step,
+  .diag-step[data-back] {
+    animation: none;
+  }
+
+  .diag-progress span,
+  .diag-choice,
+  .diag-tick,
+  .diag-btn {
+    transition: none;
+  }
+}

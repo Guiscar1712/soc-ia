@@ -42,6 +42,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  async redirects() {
+    // Atalho curto para o formulário de diagnóstico; a query (origem, UTMs) segue junto.
+    return [{ source: "/form", destination: "/diagnostico", permanent: false }];
+  },
   async headers() {
     // Only the post-acquisition page embeds Eduzz's official confirmation script.
     const thankYouSources: Record<string, string> = {
