@@ -1,3 +1,5 @@
+// Trava de compilação: se um arquivo do navegador importar este módulo, o build falha.
+import "server-only";
 import postgres from "postgres";
 
 type Sql = ReturnType<typeof postgres>;
@@ -11,7 +13,7 @@ function databaseUrl() {
   return url;
 }
 
-function leadsSql() {
+export function leadsSql() {
   const url = databaseUrl();
   if (!url) return null;
   if (!globalForDb.leadsSql) {
