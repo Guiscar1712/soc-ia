@@ -134,7 +134,7 @@ export function Catalog({ items }: { items: Material[] }) {
                             rel="noopener"
                             className="inline-flex min-h-14 items-center justify-center gap-3 rounded-[4px] bg-ink px-7 font-display text-[15px] font-bold uppercase text-[#efe9e1] transition-colors hover:bg-[#2f201b]"
                           >
-                            Baixar grátis <Arrow />
+                            {m.cta ?? "Baixar grátis"} <Arrow />
                           </a>
                         ) : (
                           <span className="inline-flex min-h-14 items-center justify-center rounded-[4px] border border-ink/25 px-7 font-display text-[15px] font-bold uppercase text-ink/55">

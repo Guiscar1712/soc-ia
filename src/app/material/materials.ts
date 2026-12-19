@@ -15,6 +15,8 @@ export type Material = {
   requires: string;
   /** Link do download: checkout gratuito da Eduzz, que entrega a skill e o guia "Leia primeiro". */
   href?: string;
+  /** Texto do botão de download; sem ele, "Baixar grátis". */
+  cta?: string;
   /** Imagem opcional do material, mostrada no item aberto. */
   image?: { src: string; alt: string; width: number; height: number };
 };
@@ -24,11 +26,53 @@ const INSTALAR: [string, string] = [
   "Baixe e instale",
   "No Claude do computador: Personalização, Habilidades, Adicionar. Envie o arquivo fechado, sem descompactar.",
 ];
+/** As skills mais novas são enviadas pelo menu Plugins, como mostra o guia "Leia primeiro" delas. */
+const INSTALAR_PLUGIN: [string, string] = [
+  "Baixe e instale",
+  "No Claude do computador: Plugins, Adicionar, Fazer upload de plugin. Envie o arquivo fechado, sem descompactar.",
+];
 const CLAUDE = "Requer Claude no computador, com a criação de arquivos ligada. A assinatura do Claude não está incluída.";
 
 /** Cada material gratuito entra aqui; a biblioteca lista na ordem e cria os filtros por frente.
     Textos tirados do guia "Leia primeiro" de cada skill (pasta "Material gratuito" no Drive). */
 export const MATERIAIS: Material[] = [
+  {
+    id: "simples-nacional",
+    name: "Simples Nacional",
+    kind: "Pesquisa",
+    title: "CBS e IBS do Simples, nota por nota,",
+    hook: "com as regras da Receita.",
+    problem:
+      "Cada nota do Simples pede uma conta própria de CBS e IBS: o anexo muda com a atividade e o fator r, e o ISS retido ou isento troca a alíquota.",
+    lead: "Uma skill que calcula CBS e IBS de NFS-e, NF-e e outros documentos com as regras da calculadora oficial que a Receita publicou no GitHub. Ela diz qual anexo vale para a atividade, inclusive pelo fator r, mostra quando o ISS muda a alíquota (retido, isento pela cidade ou fora do Simples) e explica os erros VSN da calculadora, com o campo a corrigir.",
+    gain: "Cada cálculo vem com a alíquota aplicada, o anexo e a regra usada, para você conferir antes de decidir.",
+    steps: [
+      INSTALAR_PLUGIN,
+      ["Pergunte sobre a nota", "Informe o documento, a atividade, o valor e as alíquotas efetivas do mês. Ou pergunte por um anexo, pelo fator r ou por um erro VSN."],
+      ["Confira antes de usar", "É simulação. Para a nota fiscal, o cálculo oficial é o da API da Receita."],
+    ],
+    requires: CLAUDE,
+    href: `${EDUZZ}E9OGPKXGWB`,
+    cta: "Quero a skill",
+  },
+  {
+    id: "danfse",
+    name: "DANFSe em PDF",
+    kind: "Pesquisa",
+    title: "O XML da NFS-e vira o DANFSe em PDF,",
+    hook: "no modelo oficial.",
+    problem: "O cliente pede a nota em PDF e você tem o XML. Com várias notas no mês, o trabalho se repete a cada arquivo.",
+    lead: "Uma skill que recebe o XML da NFS-e e devolve o DANFSe em PDF, com o gerador oficial que a Receita publicou no GitHub. O PDF sai no modelo oficial, com QR Code e chave de acesso. Ela faz várias notas de uma vez, um PDF por XML, e marca a nota como cancelada ou substituída.",
+    gain: "Antes de entregar o PDF, ela mostra número, tomador, valor e ambiente da nota para você conferir.",
+    steps: [
+      INSTALAR_PLUGIN,
+      ["Anexe o XML", "Abra uma conversa nova, anexe o XML da NFS-e e escreva: \"gera o DANFSe\"."],
+      ["Confira antes de enviar", "Veja número, tomador e valores no PDF. O documento que vale é o XML da nota autorizada: correção se faz no emissor, não no PDF."],
+    ],
+    requires: CLAUDE,
+    href: `${EDUZZ}69K12KO3WO`,
+    cta: "Quero a skill",
+  },
   {
     id: "prompts-muse",
     name: "Prompts para o Muse",
